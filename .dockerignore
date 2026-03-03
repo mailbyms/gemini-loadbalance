@@ -1,0 +1,38 @@
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# 文档
+README.md
+*.md
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# 构建产物
+target
+**/*.rs.bk
+*.pdb
+
+# 配置文件（包含敏感信息）
+config.toml
+
+# 日志
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 测试
+*.profraw
+*.profdata

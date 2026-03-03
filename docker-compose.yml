@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  gemini-loadbalance:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gemini-loadbalance:latest
+    container_name: gemini-loadbalance
+    restart: unless-stopped
+    
+    # 端口映射
+    ports:
+      - "3000:3000"
+    
+    # 环境变量
+    environment:
+      - RUST_LOG=info
+      - CONFIG_PATH=/app/config.toml
+    
+    # 挂载配置文件（需自行创建）
+    volumes:
+      - ./config.toml:/app/config.toml:ro
+    
+    # 健康检查
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    
+    # 资源限制
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.25"
+          memory: 128M
+    
+    # 日志配置
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

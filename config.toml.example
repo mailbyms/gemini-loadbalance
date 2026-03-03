@@ -1,0 +1,20 @@
+# 服务器监听端口（默认: 3000）
+server_port = 3000
+
+# Gemini API 基础URL
+gemini_base_url = "https://generativelanguage.googleapis.com"
+
+# 请求超时时间（毫秒）
+request_timeout = 30000
+
+# 每分钟请求限制（所有密钥共享）
+rpm_limit = 15
+
+# 每日请求限制（所有密钥共享）
+rpd_limit = 1500
+
+# API密钥数组
+api_keys = [
+    "your_api_key_here",
+    "another_api_key",
+]
